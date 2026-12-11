@@ -31,7 +31,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Edwards Jakosalem — Back End Developer",
+  title: "Edward Jakosalem — Back End Developer",
   description:
     "Back End Developer based in Davao City, Philippines. Architecting resilient APIs, scalable databases, and distributed systems.",
 };

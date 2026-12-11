@@ -24,7 +24,7 @@ export interface Project {
 }
 
 export const SITE_CONFIG = {
-  name: "Edwards Jakosalem",
+  name: "Edward Jakosalem",
   role: "Back End Developer",
   location: "Davao City, Philippines",
   timezone: "PHT (UTC+8)",
