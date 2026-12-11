@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8f6f1;
+  --surface: #ffffff;
+  --surface-elevated: #f1ede4;
+  --border: #e2ddd2;
+  --border-hover: #c5beb0;
+  --text-primary: #161615;
+  --text-muted: #5c5952;
+  --accent: #7a1c1c;        /* Deep Editorial Oxblood / Burgundy */
+  --accent-dark: #4f1111;   /* Rich Dark Crimson Backdrop */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+
+  --font-display: var(--font-display), Impact, sans-serif;
+  --font-serif: var(--font-display), Impact, sans-serif;
+  --font-script: var(--font-script), cursive;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+}
