@@ -6,11 +6,11 @@ export interface Project {
   summary: string;
   role: string;
   timeline: string;
-  stack: string[];
-  metrics: { label: string; value: string }[];
-  problem: string;
-  solution: string;
-  highlights: string[];
+  tags: string[];
+  metrics: string[];
+  challenge: string;
+  outcome: string;
+  deliverables: string[];
   liveUrl?: string;
   repoUrl?: string;
 }
@@ -39,17 +39,13 @@ export const PROJECTS: Project[] = [
       "Idempotent payment orchestration API and reliable webhook delivery pipeline with exponential backoff, signature verification, and real-time ledger reconciliation.",
     role: "Lead Back End Developer",
     timeline: "10 Weeks · Q1 2026",
-    stack: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker"],
-    metrics: [
-      { label: "P99 API Latency", value: "38ms" },
-      { label: "Webhook Delivery", value: "99.98%" },
-      { label: "Zero Duplicate Charges", value: "100%" },
-    ],
-    problem:
+    tags: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "Docker"],
+    metrics: ["38ms P99 Latency", "99.98% Webhook Delivery", "100% Idempotent"],
+    challenge:
       "Network retries and third-party webhook timeouts were causing duplicate ledger entries and manual reconciliation delays across merchant accounts.",
-    solution:
+    outcome:
       "Implemented database-backed idempotency keys, transactional outbox queues in PostgreSQL, and Redis-backed dead-letter retry workers with HMAC signature validation.",
-    highlights: [
+    deliverables: [
       "Enforced strict ACID ledger transactions with row-level locking and deterministic idempotency keys.",
       "Built a multi-worker Redis queue capable of processing 4,500+ webhook events per minute.",
       "Added structured OpenTelemetry tracing and automated dead-letter alerting.",
@@ -66,17 +62,13 @@ export const PROJECTS: Project[] = [
       "High-concurrency enrollment and grading backend built to eliminate peak-registration bottlenecks with role-based access control and zero-downtime migrations.",
     role: "Back End Developer",
     timeline: "14 Weeks · 2025",
-    stack: ["TypeScript", "Express / Fastify", "PostgreSQL", "Prisma", "JWT"],
-    metrics: [
-      { label: "Query Speedup", value: "6.4x" },
-      { label: "Concurrent Students", value: "12k+" },
-      { label: "Uptime During Peak", value: "99.99%" },
-    ],
-    problem:
+    tags: ["TypeScript", "Fastify", "PostgreSQL", "Prisma", "JWT"],
+    metrics: ["6.4x Query Speedup", "12k+ Concurrent Users", "99.99% Peak Uptime"],
+    challenge:
       "Legacy N+1 queries and unindexed schedule lookups caused database connection exhaustion during semester enrollment rushes.",
-    solution:
+    outcome:
       "Redesigned relational schemas with composite indexes, introduced PgBouncer connection pooling, and implemented granular RBAC middleware with rotating refresh tokens.",
-    highlights: [
+    deliverables: [
       "Eliminated N+1 query bottlenecks across enrollment and prerequisite validation endpoints.",
       "Implemented fine-grained Role-Based Access Control (RBAC) with full audit logging.",
       "Automated CI/CD test suites covering transactional edge cases and race conditions.",
@@ -93,17 +85,13 @@ export const PROJECTS: Project[] = [
       "Lightweight event ingestion service and time-series aggregation API for monitoring microservice health, rate limits, and anomaly spikes.",
     role: "Systems & Back End Engineer",
     timeline: "8 Weeks · 2025",
-    stack: ["Node.js", "TypeScript", "Redis Streams", "PostgreSQL", "Linux"],
-    metrics: [
-      { label: "Ingestion Throughput", value: "18k req/s" },
-      { label: "Storage Reduction", value: "-44%" },
-      { label: "Alert Latency", value: "< 1.5s" },
-    ],
-    problem:
+    tags: ["Node.js", "TypeScript", "Redis Streams", "PostgreSQL", "Linux"],
+    metrics: ["18k req/s Throughput", "-44% Storage Cost", "< 1.5s Alert Latency"],
+    challenge:
       "Raw JSON application logs overwhelmed relational tables and delayed incident detection during traffic spikes.",
-    solution:
+    outcome:
       "Built a buffered Redis Streams ingestion pipeline that batches, compresses, and rolls up time-bucketed metrics into partitioned PostgreSQL tables.",
-    highlights: [
+    deliverables: [
       "Designed sliding-window token-bucket rate limiters per API key in Redis.",
       "Implemented automated daily table partitioning and retention pruning.",
       "Exposed clean REST endpoints with cursor pagination and OpenAPI documentation.",
